@@ -57,6 +57,32 @@ def time_solution(func):
     return inner
 
 
+def prepare_files(day):
+    long_day = day.rjust(2, "0")
+
+    template = os.path.join(BASE_DIR, "day_template.py")
+    solution = os.path.join(BASE_DIR, f"day_{long_day}.py")
+
+    data_input = os.path.join(BASE_DIR, "data", f"{day}_input.txt")
+    data_test = os.path.join(BASE_DIR, "data", f"{day}_test.txt")
+
+    if not os.path.isfile(solution):
+        with open(template, "r") as f:
+            template_data = f.read()
+        template_data = template_data.replace("DAY = 1", f"DAY = {day}")
+
+        with open(solution, "w", encoding="UTF-8") as f:
+            f.write(template_data)
+
+    for path in [data_input, data_test]:
+        if not os.path.isfile(path):
+            with open(path, "w") as f:
+                f.write("")
+
 if __name__ == "__main__":
-    x = read(1)
-    print(x)
+    # x = read(1)
+    # print(x)
+
+    import sys
+    if sys.argv[1:]:
+        prepare_files(sys.argv[1])
